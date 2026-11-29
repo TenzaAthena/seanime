@@ -35,8 +35,9 @@ export const OfflineTopMenu: React.FC<OfflineTopMenuProps> = (props) => {
 
     return (
         <NavigationMenu
-            className="p-0 hidden lg:inline-block"
-            itemClass="text-xl"
+            className="p-0 hidden lg:flex h-full"
+            desktopListClass="space-x-0 h-full"
+            itemClass="!text-[0.95rem] font-semibold h-[3.75rem] px-4 rounded-none border-b-[3px] border-transparent hover:bg-white/5 data-[current=true]:border-[--brand] data-[current=true]:bg-white/5"
             items={navigationItems}
         />
     )

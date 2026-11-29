@@ -1,5 +1,6 @@
 import { useMissingEpisodeCount } from "@/app/(main)/_hooks/missing-episodes-loader"
 import { useServerStatus } from "@/app/(main)/_hooks/use-server-status"
+import { cn } from "@/components/ui/core/styling"
 import { NavigationMenu, NavigationMenuProps } from "@/components/ui/navigation-menu"
 import { usePathname } from "@/lib/navigation"
 import React, { useMemo } from "react"
@@ -60,9 +61,15 @@ export const TopMenu: React.FC<TopMenuProps> = (props) => {
 
     return (
         <NavigationMenu
-            className="p-0 hidden lg:inline-block"
+            className="p-0 hidden lg:flex h-full"
             items={navigationItems}
-            desktopListClass="space-x-0"
+            desktopListClass="space-x-0 h-full"
+            itemClass={cn(
+                "!text-[0.95rem] font-semibold h-[3.75rem] px-4 rounded-none",
+                "border-b-[3px] border-transparent",
+                "hover:bg-white/5",
+                "data-[current=true]:border-[--brand] data-[current=true]:bg-white/5",
+            )}
             data-top-menu
         />
     )

@@ -17,6 +17,7 @@ import { HandleLibraryCollectionProps, useHandleLibraryCollection } from "@/app/
 import { DetailedLibraryView } from "@/app/(main)/_features/anime-library/_screens/detailed-library-view"
 import { LibraryView } from "@/app/(main)/_features/anime-library/_screens/library-view"
 import { AnilistAnimeEntryList } from "@/app/(main)/_features/anime/_components/anilist-media-entry-list"
+import { HomeHero } from "@/app/(main)/_features/home/home-hero"
 import { DEFAULT_HOME_ITEMS, HOME_ITEMS, isAnimeLibraryItemsOnly } from "@/app/(main)/_features/home/home-items.utils"
 import { __home_settingsModalOpen, HomeSettingsModal } from "@/app/(main)/_features/home/home-settings-modal"
 import { HomeToolbar } from "@/app/(main)/_features/home/home-toolbar"
@@ -98,8 +99,9 @@ export function HomeScreen() {
 
     const homeItems = React.useMemo(() => {
         let ret = !!_homeItems?.length ? _homeItems : DEFAULT_HOME_ITEMS
-        // replace anime-continue-watching-header with anime-continue-watching on mobile
-        if (width < 1024 && ret[0]?.type === "anime-continue-watching-header") {
+        // The hero banner replaces page headers, so always turn the
+        // continue-watching header into a regular continue-watching row
+        if (ret[0]?.type === "anime-continue-watching-header") {
             if (ret.find(n => n.type === "anime-continue-watching")) {
                 // remove any other anime continue watching
                 ret = ret.filter(n => n.type !== "anime-continue-watching")
@@ -115,7 +117,7 @@ export function HomeScreen() {
             })
         }
         return ret
-    }, [_homeItems, width < 1024])
+    }, [_homeItems])
 
     React.useEffect(() => {
         setDiscoverPageType(discoverPageType)
@@ -157,13 +159,7 @@ export function HomeScreen() {
     if (!hasEntries && isAnimeLibraryItemsOnly(homeItems) && !isLoading) {
         return (
             <div data-home-screen="no-entries" className="contents">
-                <React.Fragment>
-                    <DiscoverPageHeader />
-                    <div className="h-0 visibility-hidden pointer-events-none opacity-0">
-                        {/*{discoverHeaderType === "anime" && <DiscoverTrending />}*/}
-                        {discoverHeaderType === "manga" && <DiscoverTrendingCountry country="JP" forDiscoverHeader />}
-                    </div>
-                </React.Fragment>
+                <HomeHero />
 
                 <HomeToolbar
                     collectionList={libraryCollectionList}
@@ -174,9 +170,6 @@ export function HomeScreen() {
                     hasEntries={hasEntries}
                     isStreamingOnly={isStreamingOnly}
                     isNakamaLibrary={isNakamaLibrary}
-                    className={cn(
-                        (homeItems[0]?.type === "discover-header" || homeItems[0]?.type === "anime-continue-watching-header") && "!mt-[-4rem] !mb-[-1rem]",
-                    )}
                 />
 
                 <div className="text-center space-y-6 py-10 z-[10] relative">
@@ -257,50 +250,8 @@ export function HomeScreen() {
     return (
         <div data-home-screen className="contents">
 
-            {/*Discover Page Header*/}
-            {homeItems[0]?.type === "discover-header" && <React.Fragment>
-                <DiscoverPageHeader />
-                <div className="h-0 visibility-hidden pointer-events-none opacity-0">
-                    {discoverHeaderType === "anime" && <DiscoverTrending />}
-                    {discoverHeaderType === "manga" && <DiscoverTrendingCountry country="JP" forDiscoverHeader />}
-                </div>
-            </React.Fragment>}
-
-            {/*Continue Watching Header*/}
-            {homeItems[0]?.type === "anime-continue-watching-header" && <React.Fragment>
-                <ContinueWatchingHeader episodes={continueWatchingList} />
-            </React.Fragment>}
-
-            {/*Manga Library Header*/}
-            {(ts.libraryScreenBannerType === ThemeLibraryScreenBannerType.Dynamic && homeItems[0]?.type === "manga-library") && (
-                <>
-                    <MangaLibraryHeader manga={mangaCollection?.lists?.flatMap(l => l.entries)?.flatMap(e => e?.media)?.filter(Boolean) || []} />
-                </>
-            )}
-
-            <div
-                className={cn(
-                    "h-12 lg:hidden",
-                )}
-                data-library-toolbar-top-padding
-            ></div>
-            {(homeItems[0]?.type !== "anime-continue-watching-header" && homeItems[0]?.type === "anime-continue-watching") && <div
-                className={cn(
-                    "lg:h-16 hidden",
-                )}
-                data-library-toolbar-top-padding
-            ></div>}
-
-            {(
-                (ts.libraryScreenBannerType === ThemeLibraryScreenBannerType.Dynamic && hasEntries) &&
-                (homeItems[0]?.type === "anime-continue-watching" || homeItems[0]?.type === "manga-library")
-            ) && <div
-                className={cn(
-                    "h-28",
-                    ts.hideTopNavbar && "h-40",
-                )}
-                data-library-toolbar-top-padding
-            ></div>}
+            {/*Hero banner (replaces the discover / continue-watching / library headers)*/}
+            <HomeHero />
 
             <HomeToolbar
                 collectionList={libraryCollectionList}
@@ -311,42 +262,9 @@ export function HomeScreen() {
                 hasEntries={hasEntries}
                 isStreamingOnly={isStreamingOnly}
                 isNakamaLibrary={isNakamaLibrary}
-                className={cn(
-                    (homeItems[0]?.type === "discover-header" || (homeItems[0]?.type === "anime-continue-watching-header" && !!continueWatchingList.length)) && "!mt-[-4rem] !mb-[-1rem]",
-                )}
             />
 
-            {/*Custom Library Banner*/}
-            {(!!ts.libraryScreenCustomBannerImage
-                && ts.libraryScreenBannerType === ThemeLibraryScreenBannerType.Custom
-                && homeItems[0]?.type !== "discover-header"
-                && homeItems[0]?.type !== "anime-continue-watching-header"
-            ) && <div
-                data-custom-library-banner-top-spacer
-                className={cn(
-                    "py-20",
-                    ts.hideTopNavbar && "py-28",
-                )}
-            ></div>}
-
             <PluginWebviewSlot slot="after-home-screen-toolbar" />
-
-            {(
-                hasEntries &&
-                ts.libraryScreenBannerType === ThemeLibraryScreenBannerType.Custom
-                && homeItems[0]?.type !== "discover-header"
-                && homeItems[0]?.type !== "anime-continue-watching-header"
-            ) && <CustomLibraryBanner isLibraryScreen isHomeScreen />}
-
-            {(hasEntries && homeItems.findIndex(n => n.type === "anime-continue-watching") !== -1) && ts.libraryScreenBannerType === ThemeLibraryScreenBannerType.Dynamic &&
-                <div
-                    className={cn(
-                        homeItems[0]?.type !== "anime-continue-watching" ? "visibility-hidden pointer-events-none opacity-0 !mt-0" : "contents !mt-0",
-                    )}
-                >
-                    <LibraryHeader list={continueWatchingList} />
-                </div>}
-
 
             {!isLoading && <AnimatePresence mode="wait">
                 {view === "base" && <PageWrapper
@@ -389,6 +307,13 @@ export function HomeScreen() {
                             </React.Fragment>
                         )
                     })}
+
+                    <div data-home-screen-item-divider className="h-8" />
+
+                    <section data-home-trending-row className="space-y-2">
+                        <h2 className="px-4">Trending now</h2>
+                        <DiscoverTrending />
+                    </section>
 
                     <div data-home-screen-item-divider className="h-8" />
 
@@ -518,7 +443,7 @@ export function HomeScreenItem(props: HomeScreenItemProps) {
                     hasEntries={hasEntries}
                     streamingMediaIds={streamingMediaIds}
                     showStatuses={item.options?.statuses}
-                    type={item.options?.layout || "grid"}
+                    type="carousel" // horizontal rows, streaming-site style
                 />
             </>
         )

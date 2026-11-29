@@ -8,7 +8,8 @@ import { PlaybackManagerProgressTracking } from "@/app/(main)/_features/progress
 import { useServerStatus } from "@/app/(main)/_hooks/use-server-status"
 import { useInvalidateQueriesListener } from "@/app/(main)/_listeners/invalidate-queries.listeners"
 import { LoadingOverlayWithLogo } from "@/components/shared/loading-overlay-with-logo"
-import { AppLayout, AppLayoutContent, AppLayoutSidebar, AppSidebarProvider } from "@/components/ui/app-layout"
+import { DrawerOnlySidebar } from "@/app/(main)/_features/layout/_components/drawer-sidebar"
+import { AppLayout, AppLayoutContent, AppSidebarProvider } from "@/components/ui/app-layout"
 import { usePathname, useRouter } from "@/lib/navigation"
 import { __isElectronDesktop__ } from "@/types/constants"
 import React from "react"
@@ -77,15 +78,14 @@ export function OfflineLayout(props: OfflineLayoutProps) {
             <RateLimitLoader />
 
             <AppSidebarProvider>
-                <AppLayout withSidebar sidebarSize="slim">
-                    <AppLayoutSidebar>
-                        <OfflineSidebar />
-                    </AppLayoutSidebar>
-                    <AppLayout>
-                        <AppLayoutContent>
-                            {children}
-                        </AppLayoutContent>
-                    </AppLayout>
+                {/* Sidebar lives in a slide-out drawer, opened from the top bar */}
+                <DrawerOnlySidebar>
+                    <OfflineSidebar />
+                </DrawerOnlySidebar>
+                <AppLayout>
+                    <AppLayoutContent>
+                        {children}
+                    </AppLayoutContent>
                 </AppLayout>
             </AppSidebarProvider>
         </>
