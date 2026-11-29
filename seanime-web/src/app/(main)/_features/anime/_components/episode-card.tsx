@@ -209,7 +209,7 @@ export function EpisodeCard(props: EpisodeCardProps) {
                 <div
                     ref={mRef}
                     className={cn(
-                        "rounded-xl space-y-2 flex-none group/episode-card cursor-pointer",
+                        "rounded-[--card-radius] space-y-2 flex-none group/episode-card cursor-pointer",
                         "select-none",
                         type === "carousel" && "w-full",
                         type === "grid" && "aspect-[4/2] w-72 lg:w-[26rem]",
@@ -227,7 +227,7 @@ export function EpisodeCard(props: EpisodeCardProps) {
                     <div
                         data-episode-card-image-container
                         className={cn(
-                            "w-full h-full rounded-xl overflow-hidden z-[1] aspect-[4/2] relative bg-[--background]",
+                            "w-full h-full rounded-[--card-radius] overflow-hidden z-[1] aspect-[4/2] relative bg-[--background]",
                             // "lg:group-hover/episode-card:scale-[1.02] lg:group-hover/episode-card:translate-y-1  transition-transform
                             // duration-200",
                         )}
@@ -241,7 +241,7 @@ export function EpisodeCard(props: EpisodeCardProps) {
                             placeholder={imageShimmer(700, 475)}
                             sizes="20rem"
                             disabled={disableAnimation}
-                            className="object-cover rounded-xl object-center"
+                            className="object-cover rounded-[--card-radius] object-center"
                             loadedClassName={cn(
                                 "opacity-100 scale-100 lg:group-hover/episode-card:scale-[1.02]",
                                 showAdultVeil && "opacity-80",
@@ -250,7 +250,7 @@ export function EpisodeCard(props: EpisodeCardProps) {
                             )}
                         /> : <div
                             data-episode-card-image-bottom-gradient
-                            className="h-full block rounded-xl absolute w-full bg-gradient-to-t from-gray-800 to-transparent z-[2]"
+                            className="h-full block rounded-[--card-radius] absolute w-full bg-gradient-to-t from-gray-800 to-transparent z-[2]"
                         ></div>}
 
                         {showAdultVeil && (
@@ -261,7 +261,7 @@ export function EpisodeCard(props: EpisodeCardProps) {
                         )}
 
                         {/*[CUSTOM UI] BOTTOM GRADIENT*/}
-                        <EpisodeItemBottomGradient isSingleContainer={isSingleContainer} className="rounded-b-xl" />
+                        <EpisodeItemBottomGradient isSingleContainer={isSingleContainer} className="rounded-b-[--card-radius]" />
 
                         {!!badge && <div className="absolute left-2 top-2 z-[3]">
                             {badge}
@@ -324,7 +324,7 @@ export function EpisodeCard(props: EpisodeCardProps) {
                     {(showAnimeInfo && !isSingleContainer) ? <div data-episode-card-anime-info-container className="flex gap-3 items-center">
                         <div
                             data-episode-card-anime-image-container
-                            className="flex-none w-12 aspect-[5/6] rounded-lg overflow-hidden z-[1] relative hidden"
+                            className="flex-none w-12 aspect-[5/6] rounded-[--card-radius] overflow-hidden z-[1] relative hidden"
                         >
                             {!!anime?.image && <SeaImage
                                 data-episode-card-anime-image
@@ -335,7 +335,7 @@ export function EpisodeCard(props: EpisodeCardProps) {
                                 placeholder={imageShimmer(700, 475)}
                                 sizes="20rem"
                                 className={cn(
-                                    "object-cover rounded-lg object-center transition lg:group-hover/episode-card:scale-105 duration-200",
+                                    "object-cover rounded-[--card-radius] object-center transition lg:group-hover/episode-card:scale-105 duration-200",
                                     imageClass,
                                 )}
                             />}

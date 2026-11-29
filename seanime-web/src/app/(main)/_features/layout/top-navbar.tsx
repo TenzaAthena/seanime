@@ -64,7 +64,7 @@ export function TopNavbar(props: TopNavbarProps) {
                             className="flex items-center gap-2 shrink-0 px-2 mr-2 lg:mr-4"
                         >
                             <img src="/seanime-logo.png" alt="" className="size-7 object-contain" />
-                            <span className="hidden sm:inline text-xl font-bold tracking-tight text-[--brand]">
+                            <span className="hidden sm:inline text-xl font-bold tracking-tight text-brand-500">
                                 seanime
                             </span>
                         </SeaLink>

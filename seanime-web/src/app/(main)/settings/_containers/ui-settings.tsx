@@ -653,12 +653,12 @@ export function UISettings() {
                                             <Field.ColorPicker
                                                 name="backgroundColor"
                                                 label="Background color"
-                                                help="Default: #070707"
+                                                help="Default: #000000"
                                             />
                                             <Field.ColorPicker
                                                 name="accentColor"
                                                 label="Accent color"
-                                                help="Default: #6152df"
+                                                help="Default: #f47521"
                                             />
                                         </div>
                                     </>

@@ -104,7 +104,7 @@ export const EpisodeGridItem = React.memo((props: EpisodeGridItemProps & React.C
             data-is-filler={isFiller}
             className={cn(
                 "max-w-full",
-                "rounded-lg relative transition group/episode-list-item select-none",
+                "rounded-[--card-radius] relative transition group/episode-list-item select-none",
                 !!ts.libraryScreenCustomBackgroundImage && ts.libraryScreenCustomBackgroundOpacity > 5 ? "bg-[--background] p-3" : "py-3",
                 "pr-12",
                 disabled && "cursor-not-allowed opacity-50 pointer-events-none",
@@ -137,7 +137,7 @@ export const EpisodeGridItem = React.memo((props: EpisodeGridItemProps & React.C
                     className={cn(
                         "w-36 h-28 lg:w-44 lg:h-32",
                         (ts.hideEpisodeCardDescription) && "w-36 h-28 lg:w-40 lg:h-28",
-                        "flex-none rounded-[--radius-md] object-cover object-center relative overflow-hidden",
+                        "flex-none rounded-[--card-radius] object-cover object-center relative overflow-hidden",
                         "group/ep-item-img-container",
                         "lg:group-hover/episode-list-item:scale-105 transition-transform",
                         // onClick && "hover:ring-1 ring-[rgba(255,255,255,0.1)] ring-offset-transparent ring-offset-2",
@@ -152,10 +152,10 @@ export const EpisodeGridItem = React.memo((props: EpisodeGridItemProps & React.C
                     )}
                     onClick={onClick}
                 >
-                    <div data-episode-grid-item-image-overlay className="absolute z-[1] rounded-[--radius-md] w-full h-full"></div>
+                    <div data-episode-grid-item-image-overlay className="absolute z-[1] rounded-[--card-radius] w-full h-full"></div>
                     <div
                         data-episode-grid-item-image-background
-                        className="bg-[--background] absolute z-[0] rounded-[--radius-md] w-full h-full"
+                        className="bg-[--background] absolute z-[0] rounded-[--card-radius] w-full h-full"
                     ></div>
                     {!!onClick && <div
                         data-episode-grid-item-action-overlay

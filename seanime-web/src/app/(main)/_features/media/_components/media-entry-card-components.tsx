@@ -92,7 +92,7 @@ export function MediaEntryCardAdultVeil(props: React.HTMLAttributes<HTMLDivEleme
     return (
         <div
             aria-hidden="true"
-            className={cn("absolute inset-0 z-[4] overflow-hidden rounded-[--radius] bg-gray-950 opacity-[0.97]", className)}
+            className={cn("absolute inset-0 z-[4] overflow-hidden rounded-[--card-radius] bg-gray-950 opacity-[0.97]", className)}
             {...rest}
         >
             <div
@@ -194,7 +194,7 @@ export const MediaEntryCardHoverPopup = React.memo((props: MediaEntryCardHoverPo
                 "group-hover/media-entry-card:opacity-100 group-hover/media-entry-card:scale-100",
                 "group-focus-visible/media-entry-card:opacity-100 group-focus-visible/media-entry-card:scale-100",
                 "focus-visible:opacity-100 focus-visible:scale-100",
-                "h-[105%] w-[100%] -top-[5%] rounded-[0.7rem] transition ease-in-out",
+                "h-[105%] w-[100%] -top-[5%] rounded-[--card-radius] transition ease-in-out",
                 "transform-gpu will-change-[opacity,transform] [contain:layout_paint_style]",
                 "focus-visible:ring-2 ring-brand-400 focus-visible:outline-0",
                 "hidden lg:block", // Hide on small screens
@@ -237,7 +237,7 @@ export const MediaEntryCardHoverPopup = React.memo((props: MediaEntryCardHoverPo
                 <>
                     {ts.enableMediaCardBlurredBackground && <div
                         data-media-entry-card-hover-popup-image-blur-gradient
-                        className="w-full absolute top-0 h-[50%] opacity-60 bg-gradient-to-b from-30% from-[--background] to-transparent z-[2] rounded-[--radius]"
+                        className="w-full absolute top-0 h-[50%] opacity-60 bg-gradient-to-b from-30% from-[--background] to-transparent z-[2] rounded-[--card-radius]"
                     />}
 
                     <div data-media-entry-card-hover-popup-content className="p-2 h-full w-full flex flex-col justify-between relative z-[2]">
@@ -471,7 +471,7 @@ export function MediaEntryCardBody(props: MediaEntryCardBodyProps) {
                 <div
                     data-media-entry-card-body
                     className={cn(
-                        "media-entry-card__body aspect-[6/8] flex-none rounded-[--radius] object-cover object-center relative overflow-hidden isolate select-none",
+                        "media-entry-card__body aspect-[6/8] flex-none rounded-[--card-radius] object-cover object-center relative overflow-hidden isolate select-none",
                     )}
                 >
 
@@ -503,7 +503,7 @@ export function MediaEntryCardBody(props: MediaEntryCardBodyProps) {
                         <div data-media-entry-card-body-library-badge className="absolute z-[1] left-0 top-0">
                             <Badge
                                 size="xl" intent="warning-solid"
-                                className="rounded-[--radius] rounded-bl-none rounded-tr-none bg-amber-600/80 text-amber-950"
+                                className="rounded-[--card-radius] rounded-bl-none rounded-tr-none bg-amber-600/80 text-amber-950"
                             ><IoLibrarySharp /></Badge>
                         </div>}
 
@@ -634,8 +634,8 @@ export const MediaEntryCardHoverPopupBanner = memo(({
     >
         <div
             data-media-entry-card-hover-popup-banner-container
-            className={cn("aspect-[4/2] relative rounded-t-[--radius] mb-2 cursor-pointer overflow-hidden isolate",
-                ts.enableMediaCardBlurredBackground && "rounded-[--radius]")}
+            className={cn("aspect-[4/2] relative rounded-t-[--card-radius] mb-2 cursor-pointer overflow-hidden isolate",
+                ts.enableMediaCardBlurredBackground && "rounded-[--card-radius]")}
         >
             {(showProgressBar && progress && listStatus && progressTotal && progress !== progressTotal) &&
                 <div
@@ -696,7 +696,7 @@ export const MediaEntryCardHoverPopupBanner = memo(({
             {(trailerEnabled && actionPopupHover) && <div
                 data-media-entry-card-hover-popup-banner-trailer-container
                 className={cn(
-                    "absolute w-full h-full overflow-hidden rounded-[--radius]",
+                    "absolute w-full h-full overflow-hidden rounded-[--card-radius]",
                     !trailerLoaded && "hidden",
                 )}
             >

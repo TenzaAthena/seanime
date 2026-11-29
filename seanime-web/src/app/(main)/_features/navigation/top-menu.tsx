@@ -68,7 +68,7 @@ export const TopMenu: React.FC<TopMenuProps> = (props) => {
                 "!text-[0.95rem] font-semibold h-[3.75rem] px-4 rounded-none",
                 "border-b-[3px] border-transparent",
                 "hover:bg-white/5",
-                "data-[current=true]:border-[--brand] data-[current=true]:bg-white/5",
+                "data-[current=true]:border-brand-500 data-[current=true]:text-white data-[current=true]:bg-white/5",
             )}
             data-top-menu
         />
