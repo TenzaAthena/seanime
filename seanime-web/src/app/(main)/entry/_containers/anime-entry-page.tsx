@@ -466,9 +466,10 @@ export function EntrySectionTabs(props: EntrySectionTabs) {
                 data-anime-entry-page-tabs-container
             >
                 <StaticTabs
-                    className="lg:h-12 w-fit flex-wrap lg:flex-nowrap overflow-hidden justify-center lg:justify-start"
-                    triggerClass="px-4 h-full text-[1.1rem] data-[current=true]:!text-[1.1rem] border border-transparent data-[current=true]:text-white opacity-80 --data-[current=true]:border-gray-600/50 data-[current=true]:opacity-100 data-[current=true]:bg-gray-300 data-[current=true]:bg-opacity-5 rounded-xl data-[current=false]:scale-95 lg:scale-100"
-                    pillClass="border-transparent"
+                    className="h-12 w-fit flex-nowrap overflow-x-auto gap-0 py-0 justify-start border-b border-[--border]"
+                    // Streaming-site style: flat tabs with a sliding orange underline
+                    triggerClass="px-4 h-12 text-[1.02rem] font-semibold rounded-none border-0 text-[--muted] hover:text-white data-[current=true]:text-white data-[current=true]:bg-transparent"
+                    pillClass="bg-transparent border-0 border-b-[3px] border-brand-500 rounded-none"
                     iconClass="size-5 hidden data-[current=true]:block"
                     items={[
                         { name: "Local library", iconType: IoLibraryOutline, isCurrent: isLibraryView, onClick: () => setView("library") },

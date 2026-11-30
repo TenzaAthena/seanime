@@ -22,6 +22,7 @@ import { EntrySectionTabs, useAnimeEntryPageView } from "@/app/(main)/entry/_con
 import { AnimeEntryDropdownMenu } from "@/app/(main)/entry/_containers/entry-actions/anime-entry-dropdown-menu"
 import { AnimeEntrySilenceToggle } from "@/app/(main)/entry/_containers/entry-actions/anime-entry-silence-toggle"
 import { TorrentSearchButton } from "@/app/(main)/entry/_containers/torrent-search/torrent-search-button"
+import { useHandlePlayMedia } from "@/app/(main)/entry/_lib/handle-play-media"
 import { SeaLink } from "@/components/shared/sea-link"
 import { Badge } from "@/components/ui/badge"
 import { Button, ButtonProps, IconButton } from "@/components/ui/button"
@@ -33,6 +34,7 @@ import { getCustomSourceExtensionId, getCustomSourceMediaSiteUrl, isCustomSource
 import { useThemeSettings } from "@/lib/theme/theme-hooks"
 import React from "react"
 import { BiExtension } from "react-icons/bi"
+import { FaPlay } from "react-icons/fa"
 import { IoInformationCircle } from "react-icons/io5"
 import { LuExternalLink } from "react-icons/lu"
 import { MdOutlineConnectWithoutContact } from "react-icons/md"
@@ -63,6 +65,12 @@ export function MetaSection(props: { entry: Anime_Entry, details: AL_AnimeDetail
     const { hasTorrentProvider } = useHasTorrentProvider()
     const { hasDebridService } = useHasDebridService()
     const { currentView, setView, isLibraryView } = useAnimeEntryPageView()
+
+    const { playMediaFile } = useHandlePlayMedia()
+    // Big "Start watching / Continue" button, streaming-site style.
+    // Only for the local library view, where the next episode is a file on disk.
+    const nextEpisode = entry.nextEpisode
+    const canPlayNextEpisode = isLibraryView && !!nextEpisode?.localFile?.path
 
     const pluginEpisodeTabs = usePluginAnimeEntryEpisodeTabsListener({
         mediaId: Number(entry.mediaId),
@@ -190,6 +198,22 @@ export function MetaSection(props: { entry: Anime_Entry, details: AL_AnimeDetail
                             "flex-wrap xl:flex-nowrap",
                         )}
                     >
+
+                        {canPlayNextEpisode && <Button
+                            data-anime-meta-section-play-next-button
+                            intent="primary"
+                            size="md"
+                            leftIcon={<FaPlay className="text-sm" />}
+                            className="rounded-none uppercase tracking-wide font-bold px-6 !bg-opacity-100"
+                            onClick={() => playMediaFile({
+                                path: nextEpisode!.localFile!.path,
+                                mediaId: entry.mediaId,
+                                episode: nextEpisode!,
+                            })}
+                        >
+                            {(entry.listData?.progress ?? 0) > 0 ? "Continue" : "Start watching"}
+                            <span className="ml-1.5 normal-case font-semibold opacity-90">{nextEpisode!.displayTitle}</span>
+                        </Button>}
 
                         <AnimeEntryDropdownMenu entry={entry} details={details} />
 

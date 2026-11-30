@@ -1,6 +1,34 @@
-import { cn } from "@/components/ui/core/styling"
 import { Pagination, PaginationEllipsis, PaginationItem, PaginationTrigger } from "@/components/ui/pagination"
 import React, { useState } from "react"
+
+/**
+ * How episode items inside a grid render.
+ * - "row": thumbnail on the left, text on the right (used outside grids,
+ *   e.g. the video player's playlist).
+ * - "card": streaming-site style card, 16:9 thumbnail on top, text below.
+ */
+export type EpisodeGridLayout = "row" | "card"
+export const EpisodeGridLayoutContext = React.createContext<EpisodeGridLayout>("row")
+
+export function useEpisodeGridLayout() {
+    return React.useContext(EpisodeGridLayoutContext)
+}
+
+/**
+ * `maxCol` was written for the row layout. Cards are narrower, so it maps to:
+ * 1 -> keep the row layout, 2 -> at most 2 cards, 3 -> at most 4 cards,
+ * anything else -> up to 6 cards on very wide screens.
+ */
+function getEpisodeGridLayout(maxCol?: number): EpisodeGridLayout {
+    return maxCol === 1 ? "row" : "card"
+}
+
+function getEpisodeGridClass(maxCol?: number) {
+    if (maxCol === 1) return "grid grid-cols-1 gap-4"
+    if (maxCol === 2) return "grid grid-cols-1 min-[480px]:grid-cols-2 gap-x-4 gap-y-6"
+    if (maxCol === 3) return "grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 gap-x-4 gap-y-6"
+    return "grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 min-[2000px]:grid-cols-6 gap-x-4 gap-y-6"
+}
 
 type EpisodeListGridProps = {
     children?: React.ReactNode
@@ -17,19 +45,16 @@ export function EpisodeListGrid(props: EpisodeListGridProps) {
 
 
     return (
-        <div
-            className={cn(
-                "grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 min-[2000px]:grid-cols-4",
-                maxCol === 3 && "min-[2000px]:grid-cols-3",
-                maxCol === 2 && "lg:grid-cols-2 2xl:grid-cols-2 min-[2000px]:grid-cols-2",
-                maxCol === 1 && "lg:grid-cols-1 2xl:grid-cols-1 min-[2000px]:grid-cols-1",
-                "gap-4",
-            )}
-            {...rest}
-            data-episode-list-grid
-        >
-            {children}
-        </div>
+        <EpisodeGridLayoutContext.Provider value={getEpisodeGridLayout(maxCol)}>
+            <div
+                className={getEpisodeGridClass(maxCol)}
+                {...rest}
+                data-episode-list-grid
+                data-layout={getEpisodeGridLayout(maxCol)}
+            >
+                {children}
+            </div>
+        </EpisodeGridLayoutContext.Provider>
     )
 }
 
@@ -130,18 +155,15 @@ export function EpisodeListPaginatedGrid(props: EpisodeListPaginatedGridProps) {
 
     return (
         <>
-            <div
-                className={cn(
-                    "grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 min-[2000px]:grid-cols-4",
-                    maxCol === 3 && "min-[2000px]:grid-cols-3",
-                    maxCol === 2 && "lg:grid-cols-2 2xl:grid-cols-2 min-[2000px]:grid-cols-2",
-                    maxCol === 1 && "lg:grid-cols-1 2xl:grid-cols-1 min-[2000px]:grid-cols-1",
-                    "gap-4",
-                )}
-                data-episode-list-grid
-            >
-                {currentItems}
-            </div>
+            <EpisodeGridLayoutContext.Provider value={getEpisodeGridLayout(maxCol)}>
+                <div
+                    className={getEpisodeGridClass(maxCol)}
+                    data-episode-list-grid
+                    data-layout={getEpisodeGridLayout(maxCol)}
+                >
+                    {currentItems}
+                </div>
+            </EpisodeGridLayoutContext.Provider>
 
             {shouldPaginate && totalPages > 1 && (
                 <div className="flex justify-center mt-6">

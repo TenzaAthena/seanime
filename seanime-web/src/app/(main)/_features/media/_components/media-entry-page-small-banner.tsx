@@ -23,7 +23,7 @@ export function MediaEntryPageSmallBanner(props: MediaEntryPageSmallBannerProps)
             <div
                 data-media-entry-page-small-banner
                 className={cn(
-                    "h-[30rem] w-full flex-none object-cover object-center absolute -top-[5rem] overflow-hidden bg-[--background]",
+                    "h-[30rem] w-full flex-none object-cover object-center absolute top-0 overflow-hidden bg-[--background]",
                     (ts.hideTopNavbar || __isDesktop__) && "h-[27rem]",
                     !ts.disableSidebarTransparency && TRANSPARENT_SIDEBAR_BANNER_IMG_STYLE,
                 )}

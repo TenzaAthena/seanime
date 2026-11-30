@@ -1,6 +1,7 @@
 import { AL_BaseAnime } from "@/api/generated/types"
 import { EpisodeCardImage } from "@/app/(main)/_features/anime/_components/episode-card-image"
 import { useServerStatus } from "@/app/(main)/_hooks/use-server-status"
+import { useEpisodeGridLayout } from "@/app/(main)/entry/_components/episode-list-grid"
 import { imageShimmer } from "@/components/shared/image-helpers"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/components/ui/core/styling"
@@ -86,6 +87,145 @@ export const EpisodeGridItem = React.memo((props: EpisodeGridItemProps & React.C
 
     // const missingImage = [media?.bannerImage, media?.coverImage?.large, media?.coverImage?.extraLarge]?.filter(Boolean)?.includes(image || "")
     const missingImage = false
+
+    const layout = useEpisodeGridLayout()
+    const showContinuityProgress = !!serverStatus?.settings?.library?.enableWatchContinuity && !!percentageComplete && !isWatched
+
+    // Streaming-site style card: 16:9 thumbnail on top, text underneath.
+    // Only used inside episode grids (see EpisodeGridLayoutContext).
+    if (layout === "card") {
+        return (
+            <div
+                data-episode-grid-item
+                data-layout="card"
+                data-media-id={media.id}
+                data-media-type={media.type}
+                data-filename={fileName}
+                data-episode-number={episodeNumber}
+                data-progress-number={progressNumber}
+                data-is-watched={isWatched}
+                data-description={description}
+                data-episode-title={episodeTitle}
+                data-title={title}
+                data-file-name={fileName}
+                data-is-invalid={isInvalid}
+                data-is-filler={isFiller}
+                className={cn(
+                    "max-w-full min-w-0 relative flex flex-col group/episode-list-item select-none",
+                    !!ts.libraryScreenCustomBackgroundImage && ts.libraryScreenCustomBackgroundOpacity > 5 && "bg-[--background] p-2",
+                    disabled && "cursor-not-allowed opacity-50 pointer-events-none",
+                    className,
+                )}
+                {...rest}
+            >
+                <div
+                    data-episode-grid-item-image-container
+                    className={cn(
+                        "relative w-full aspect-video flex-none overflow-hidden rounded-[--card-radius] bg-[--paper]",
+                        "group/ep-item-img-container",
+                        onClick && "cursor-pointer",
+                        isInvalid && "outline outline-2 -outline-offset-2 outline-red-700",
+                        isSelected && "outline outline-2 -outline-offset-2 outline-brand-500",
+                        imageContainerClassName,
+                    )}
+                    onClick={onClick}
+                >
+                    {(image || media.coverImage?.large) && <EpisodeCardImage
+                        data-episode-grid-item-image
+                        src={getImageUrl(image || media.coverImage?.large || "")}
+                        alt="episode image"
+                        fill
+                        quality={70}
+                        placeholder={imageShimmer(700, 475)}
+                        sizes="(min-width: 1280px) 20vw, (min-width: 768px) 33vw, 50vw"
+                        className="object-cover object-center select-none transition-transform duration-300 lg:group-hover/episode-list-item:scale-105"
+                        loadedClassName={cn("opacity-100", {
+                                "opacity-40 lg:group-hover/episode-list-item:opacity-100": isWatched && !isSelected,
+                            },
+                            spoiler.blurImage && "blur-2xl scale-110",
+                            imageClassName)}
+                        data-src={image}
+                    />}
+
+                    {isFiller && <span
+                        data-episode-grid-item-filler-badge
+                        className="absolute top-0 left-0 z-[4] bg-orange-800 text-white text-xs font-bold uppercase tracking-wide px-2 py-1"
+                    >Filler</span>}
+
+                    {/* Bottom-right label: watched state, otherwise duration */}
+                    {(isWatched && !isSelected) ? <span
+                        data-episode-grid-item-watched-badge
+                        className="absolute bottom-2 right-2 z-[4] bg-black/75 text-white text-xs font-bold uppercase tracking-wide px-1.5 py-0.5"
+                    >Watched</span> : !!length && <span
+                        data-episode-grid-item-length-badge
+                        className="absolute bottom-2 right-2 z-[4] bg-black/75 text-white text-xs font-semibold px-1.5 py-0.5"
+                    >{length}m</span>}
+
+                    {!!onClick && <div
+                        data-episode-grid-item-action-overlay
+                        className={cn(
+                            "absolute inset-0 z-[3] flex items-center justify-center bg-black/50",
+                            "transition-opacity opacity-0 group-hover/ep-item-img-container:opacity-100",
+                        )}
+                    >
+                        {actionIcon && actionIcon}
+                    </div>}
+
+                    {showContinuityProgress &&
+                        <div data-episode-grid-item-progress-bar-container className="absolute bottom-0 left-0 w-full z-[5]">
+                            <ProgressBar value={percentageComplete} size="xs" className="rounded-none" />
+                        </div>}
+                </div>
+
+                <div data-episode-grid-item-content className="flex gap-1 pt-2 min-w-0">
+                    <div className="flex-1 min-w-0 space-y-0.5">
+                        {isInvalid && <p data-episode-grid-item-invalid-metadata className="flex gap-1.5 text-sm text-red-300 items-center">
+                            <AiFillWarning className="text-red-500" /> Unidentified
+                        </p>}
+
+                        <p
+                            data-episode-grid-item-title
+                            className={cn(
+                                "text-sm font-semibold line-clamp-1",
+                                !!episodeTitle && episodeTitle !== title ? "text-[--muted]" : "text-[--foreground]",
+                                isSelected && "text-brand-500",
+                                onClick && "cursor-pointer",
+                            )}
+                            onClick={onClick}
+                        >
+                            {title?.replaceAll("`", "'")}
+                        </p>
+
+                        {!!episodeTitle && episodeTitle !== title && <p
+                            data-episode-grid-item-episode-title
+                            className={cn(
+                                "text-[0.95rem] font-semibold text-white leading-snug line-clamp-2",
+                                onClick && "cursor-pointer hover:text-brand-400 transition-colors",
+                                spoiler.blurTitle && "blur-sm",
+                                episodeTitleClassName,
+                            )}
+                            onClick={onClick}
+                        >{episodeTitle?.replaceAll("`", "'")}</p>}
+
+                        {!!fileName && !ts.hideDownloadedEpisodeCardFilename && <p
+                            data-episode-grid-item-filename
+                            className={cn(
+                                "text-xs text-[--muted] line-clamp-1",
+                                spoiler.hideFileName && "invisible",
+                            )}
+                            title={fileName}
+                        >{fileName}</p>}
+
+                        {children}
+                    </div>
+
+                    {action && <div data-episode-grid-item-action className="flex-none flex items-start -mr-1 -mt-0.5">
+                        {action}
+                    </div>}
+                </div>
+            </div>
+        )
+    }
 
     return <>
         <div
@@ -199,7 +339,7 @@ export const EpisodeGridItem = React.memo((props: EpisodeGridItemProps & React.C
                         data-src={image}
                     />}
 
-                    {(serverStatus?.settings?.library?.enableWatchContinuity && !!percentageComplete && !isWatched) &&
+                    {showContinuityProgress &&
                         <div data-episode-grid-item-progress-bar-container className="absolute bottom-0 left-0 w-full z-[3]">
                             <ProgressBar value={percentageComplete} size="xs" />
                         </div>}
